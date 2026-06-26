@@ -6,15 +6,15 @@ This repository contains the reproducible R workflow used to integrate highly pa
 
 ---
 
-## Project information
+<h2>Project information</h2>
 
 | Item | Details |
-| --- | --- |
-| Project lead | Thi Thuy Hoang |
-| Supervisor | Prof. Michael P. Ward<br>Prof. Carsten Thure Kirkeby<br>Dr. Renata L. Muylaert│
-| Institution | Disease Ecology Lab | Sydney School of Veterinary Science, The University of Sydney |
-| Repository version | v1.0 |
-| Last updated | 2026-06-26 |
+|------|---------|
+| **Project lead** | Thi Thuy Hoang |
+| **Supervisors** | Prof. Michael P. Ward<br>Prof. Carsten Thure Kirkeby<br>Dr. Renata L. Muylaert |
+| **Institution** | Disease Ecology Lab<br>Sydney School of Veterinary Science<br>The University of Sydney |
+| **Repository version** | v1.0 |
+| **Last updated** | 26 June 2026 |
 
 ---
 
