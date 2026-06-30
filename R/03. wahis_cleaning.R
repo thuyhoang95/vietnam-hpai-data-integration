@@ -310,6 +310,16 @@ wahis_final <- wahis_manual_review %>%
     -prov_fix,
     -comm_fix
   )
+
+wahis_final <- wahis_final %>%
+  mutate(
+    outbreak_start_date = as.Date(outbreak_start_date),
+    reporting_date = as.Date(reporting_date),
+    longitude = as.numeric(longitude),
+    latitude = as.numeric(latitude),
+    is_wild = as.logical(is_wild),
+    coord_source = as.character(coord_source)
+  )
 ############################
 # Save output
 

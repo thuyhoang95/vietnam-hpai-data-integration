@@ -13,6 +13,99 @@ empres_data <- readRDS(
   "data/intermediate/empres_prepared.rds"
 )
 
+############################################################
+# Temporal characteristics of source records
+
+############################
+# EMPRES-i reporting intervals
+
+empres_reporting <- empres_data %>%
+  filter(
+    !is.na(outbreak_start_date),
+    !is.na(report_date)
+  ) %>%
+  mutate(
+    report_interval_days = as.numeric(
+      report_date - outbreak_start_date
+    ),
+    interval_category = case_when(
+      report_interval_days <= 30  ~ "≤30 days",
+      report_interval_days <= 90  ~ "31–90 days",
+      report_interval_days <= 180 ~ "91–180 days",
+      report_interval_days <= 365 ~ "181–365 days",
+      TRUE                        ~ ">365 days"
+    )
+  )
+
+# Summary statistics
+
+empres_reporting %>%
+  summarise(
+    n_records = n(),
+    mean_interval = mean(report_interval_days),
+    median_interval = median(report_interval_days),
+    min_interval = min(report_interval_days),
+    max_interval = max(report_interval_days),
+    q1 = quantile(report_interval_days, 0.25),
+    q3 = quantile(report_interval_days, 0.75)
+  )
+
+# Distribution of reporting intervals
+
+empres_reporting %>%
+  count(interval_category)
+
+# Long reporting intervals (>365 days)
+
+empres_reporting %>%
+  filter(report_interval_days > 365) %>%
+  count(year = year(outbreak_start_date))
+
+empres_reporting %>%
+  filter(report_interval_days > 365) %>%
+  count(diagnosis_source, sort = TRUE)
+
+empres_reporting %>%
+  filter(report_interval_days > 365) %>%
+  count(report_date, sort = TRUE)
+
+############################
+# WAHIS reporting intervals
+
+wahis_reporting <- wahis_data_check %>%
+  filter(
+    !is.na(outbreak_start_date),
+    !is.na(reporting_date)
+  ) %>%
+  mutate(
+    report_interval_days = as.numeric(
+      reporting_date - outbreak_start_date
+    ),
+    interval_category = case_when(
+      report_interval_days <= 30  ~ "≤30 days",
+      report_interval_days <= 90  ~ "31–90 days",
+      report_interval_days <= 180 ~ "91–180 days",
+      report_interval_days <= 365 ~ "181–365 days",
+      TRUE                        ~ ">365 days"
+    )
+  )
+
+# Distribution of reporting intervals
+
+wahis_reporting %>%
+  count(interval_category)
+
+# Summary statistics
+
+wahis_reporting %>%
+  summarise(
+    n_records = n(),
+    mean_interval = mean(report_interval_days),
+    median_interval = median(report_interval_days),
+    min_interval = min(report_interval_days),
+    max_interval = max(report_interval_days)
+  )
+
 ############################
 # WAHIS data diagnostics
 
@@ -208,25 +301,7 @@ empres_missing_obs_date <- empres_data %>%
   arrange(desc(n_missing_obs_date))
 
 
-# 3. orting delay among records with both observation and report dates
-empres_report_delay_summary <- empres_data %>%
-  filter(
-    !is.na(observation_date),
-    !is.na(report_date)
-  ) %>%
-  mutate(
-    report_delay_days = as.numeric(report_date - observation_date)
-  ) %>%
-  summarise(
-    n_records = n(),
-    mean_delay = mean(report_delay_days, na.rm = TRUE),
-    median_delay = median(report_delay_days, na.rm = TRUE),
-    min_delay = min(report_delay_days, na.rm = TRUE),
-    max_delay = max(report_delay_days, na.rm = TRUE)
-  )
-
-
-# 4. Duplicate-candidate groups
+# 3. Duplicate-candidate groups
 empres_dup_groups <- empres_data %>%
   group_by(
     serotype,
@@ -244,7 +319,7 @@ empres_dup_groups <- empres_data %>%
   arrange(desc(n_records))
 
 
-# 5. Province-name standardisation for spatial diagnostics only
+# 4. Province-name standardisation for spatial diagnostics only
 # This creates a temporary comparison field and does not replace the final cleaned province variable.
 empres_diag <- empres_data %>%
   mutate(
@@ -270,7 +345,7 @@ empres_diag <- empres_data %>%
   )
 
 
-# 6. Join EMPRES-i outbreak points to commune polygons
+# 5. Join EMPRES-i outbreak points to commune polygons
 empres_sf <- empres_diag %>%
   filter(
     !is.na(latitude),
@@ -285,7 +360,7 @@ empres_sf <- empres_diag %>%
 empres_admin_join <- st_join(empres_sf, vietnam_admin)
 
 
-# 7. Identify records where coordinates fall outside the reported province
+# 6. Identify records where coordinates fall outside the reported province
 empres_spa_accuracy <- empres_admin_join %>%
   mutate(
     is_accurate = province == prov_match,
@@ -296,7 +371,7 @@ empres_spa_mismatch <- empres_spa_accuracy %>%
   filter(!is_accurate | is_outside)
 
 
-# 8. Create review table for spatial mismatches
+# 7. Create review table for spatial mismatches
 empres_mismatch_subview <- empres_spa_mismatch %>%
   select(
     event_id,
@@ -313,7 +388,7 @@ empres_mismatch_subview <- empres_spa_mismatch %>%
   )
 
 
-# 9. Calculate distance from mismatched points to the reported province
+# 8. Calculate distance from mismatched points to the reported province
 distance_mismatch_empres <- empres_mismatch_subview %>%
   mutate(
     reported_poly_geom = vietnam_admin$geometry[

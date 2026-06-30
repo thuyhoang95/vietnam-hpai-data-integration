@@ -248,7 +248,7 @@ temporal_theme <-
 
 wahis_temp <- combined_data %>%
   filter(source == "WAHIS") %>%
-  mutate(month = floor_date(outbreak_start_date, "month")) %>%
+  mutate(month = as.Date(floor_date(outbreak_start_date, "month"))) %>%
   count(month, name = "n") %>%
   ggplot(aes(month, n)) +
   geom_col(fill = "red", width = 25, colour = "white") +
@@ -271,7 +271,7 @@ wahis_temp <- combined_data %>%
 
 empres_temp <- combined_data %>%
   filter(source == "EMPRES-i") %>%
-  mutate(month = floor_date(outbreak_start_date, "month")) %>%
+  mutate(month = as.Date(floor_date(outbreak_start_date, "month"))) %>%
   count(month, name = "n") %>%
   ggplot(aes(month, n)) +
   geom_col(fill = "red", width = 25, colour = "white") +

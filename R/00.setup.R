@@ -15,9 +15,18 @@ library(DataExplorer)
 # Functions
 #formating the date 
 convert_excel_date <- function(x) {
-  if (inherits(x, "Date")) return(x)
-  if (is.numeric(x)) return(as.Date(x, origin = "1899-12-30"))
-  suppressWarnings(as.Date(x, format = "%d/%m/%Y"))
+  
+  if (inherits(x, c("Date", "POSIXct", "POSIXt"))) {
+    return(as.Date(x))
+  }
+  
+  if (is.numeric(x)) {
+    return(as.Date(x, origin = "1899-12-30"))
+  }
+  
+  suppressWarnings(
+    as.Date(x, format = "%d/%m/%Y")
+  )
 }
 #clean the Vietnamese name
 

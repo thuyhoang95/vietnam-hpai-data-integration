@@ -73,6 +73,8 @@ write_xlsx(empres_dedup,"data/manual_corrections/empres_for_correction.xlsx" )
 empres_location_fix <- read_excel(
   "data/manual_corrections/empres_location_correction.xlsx"
 )
+############################
+# 5. Create final corrected EMPRES-i dataset
 
 empres_final <- empres_dedup %>%
   left_join(
@@ -89,11 +91,17 @@ empres_final <- empres_dedup %>%
       locality
     )
   ) %>%
-  select(-locality_corrected)
-
+  
+empres_final <- empres_final %>%
+  mutate(
+    outbreak_start_date = as.Date(outbreak_start_date),
+    report_date = as.Date(report_date),
+    longitude = as.numeric(longitude),
+    latitude = as.numeric(latitude)
+  )
 
 ############################
-# 5. Save output
+# 6. Save output
 
 
 saveRDS(
