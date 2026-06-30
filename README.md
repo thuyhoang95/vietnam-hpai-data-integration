@@ -14,7 +14,7 @@ This repository contains the reproducible R workflow used to integrate highly pa
 | **Supervisors** | Prof. Michael P. Ward<br>Prof. Carsten Thure Kirkeby<br>Dr. Renata L. Muylaert |
 | **Institution** | Disease Ecology Lab<br>Sydney School of Veterinary Science<br>The University of Sydney |
 | **Repository version** | v1.0 |
-| **Last updated** | 26 June 2026 |
+| **Last updated** | 30 June 2026 |
 
 ---
 
@@ -208,8 +208,8 @@ data/processed/final_dataset.rds
 and publication outputs in:
 
 ```text
-outputs/figures/
-outputs/tables/
+manuscript/
+figures/
 ```
 
 ---
