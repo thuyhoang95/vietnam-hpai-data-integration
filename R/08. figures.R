@@ -251,7 +251,7 @@ wahis_temp <- combined_data %>%
   mutate(month = as.Date(floor_date(outbreak_start_date, "month"))) %>%
   count(month, name = "n") %>%
   ggplot(aes(month, n)) +
-  geom_col(fill = "red", width = 25, colour = "white") +
+  geom_col(fill = "#A50F15", width = 25, colour = "white") +
   scale_x_date(
     limits = as.Date(c("2006-01-01", "2025-01-01")),
     date_breaks = "1 year",
@@ -275,7 +275,7 @@ empres_temp <- combined_data %>%
   mutate(month = as.Date(floor_date(outbreak_start_date, "month"))) %>%
   count(month, name = "n") %>%
   ggplot(aes(month, n)) +
-  geom_col(fill = "red", width = 25, colour = "white") +
+  geom_col(fill = "#A50F15", width = 25, colour = "white") +
   scale_x_date(
     date_breaks = "1 year",
     date_labels = "%Y",
@@ -296,7 +296,7 @@ integrated_temp <- final_dataset %>%
   mutate(month = floor_date(outbreak_start_date, "month")) %>%
   count(month, name = "n") %>%
   ggplot(aes(month, n)) +
-  geom_col(fill = "red", width = 25, colour = "white") +
+  geom_col(fill = "#A50F15", width = 25, colour = "white") +
   scale_x_date(
     date_breaks = "1 year",
     date_labels = "%Y",
@@ -313,16 +313,40 @@ integrated_temp <- final_dataset %>%
   ) +
   temporal_theme
 
+wahis_temp <- wahis_temp +
+  labs(tag = "A") +
+  theme(
+    plot.tag = element_text(
+      size = 18,
+      face = "bold"
+    ),
+    plot.tag.position = c(-0.01, 0.98)
+  )
+
+empres_temp <- empres_temp +
+  labs(tag = "B") +
+  theme(
+    plot.tag = element_text(
+      size = 18,
+      face = "bold"
+    ),
+    plot.tag.position = c(-0.01, 0.98)
+  )
+
+integrated_temp <- integrated_temp +
+  labs(tag = "C") +
+  theme(
+    plot.tag = element_text(
+      size = 18,
+      face = "bold"
+    ),
+    plot.tag.position = c(-0.01, 0.98)
+  )
 
 fig5_temporal_valid <-
   wahis_temp /
   empres_temp /
-  integrated_temp +
-  plot_annotation(
-    tag_levels = "A",
-    tag_suffix = ""
-  )
-
+  integrated_temp
 
 
 
