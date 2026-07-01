@@ -94,12 +94,12 @@ fig1_temporal <- bind_raw %>%
 
 #spatial distribution
 fig1_spatial <- ggplot() +
-  geom_sf(data = vn_admin, fill = "grey95", color = "grey70", linewidth = 0.3) +
+  geom_sf(data = vn_admin, fill = "grey95", color = "grey80", linewidth = 0.25) +
   geom_sf(
     data = bind_raw_sf,
     color = "#B2182B",
-    size = 0.5,
-    alpha = 0.85
+    size = 0.6,
+    alpha = 0.35
   ) +
   facet_wrap(~source) +
   
@@ -253,9 +253,10 @@ wahis_temp <- combined_data %>%
   ggplot(aes(month, n)) +
   geom_col(fill = "red", width = 25, colour = "white") +
   scale_x_date(
+    limits = as.Date(c("2006-01-01", "2025-01-01")),
     date_breaks = "1 year",
     date_labels = "%Y",
-    expand = expansion(mult = c(0.01, 0.01))
+    expand = c(0, 0)
   ) +
   scale_y_continuous(
     limits = c(0, 92),
