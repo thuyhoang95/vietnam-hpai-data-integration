@@ -1,16 +1,17 @@
 # Libraries
 
-library(tidyverse)
-library(sf)
-library(lubridate)
-library(janitor)
-library(stringi)
-library(stringr)
-library(readxl)
-library(ggspatial)
-library(patchwork)
-library(writexl)
-library(DataExplorer)
+packages <- c(
+  "tidyverse", "sf", "lubridate", "janitor", "stringi",
+  "stringr", "readxl", "ggspatial", "patchwork",
+  "writexl", "DataExplorer"
+)
+
+for (pkg in packages) {
+  if (!requireNamespace(pkg, quietly = TRUE)) {
+    install.packages(pkg)
+  }
+  library(pkg, character.only = TRUE)
+}
 
 # Functions
 #formating the date 

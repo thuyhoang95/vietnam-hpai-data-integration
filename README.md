@@ -1,4 +1,4 @@
-# Integrating WAHIS and EMPRES-i surveillance data:
+# Integrating WAHIS and EMPRES-i surveillance data (Hoang et al. _*submitted*_):
 
 ### A harmonised dataset of highly pathogenic avian influenza outbreaks in Vietnam (2006–2024)
 
@@ -11,10 +11,10 @@ This repository contains the reproducible R workflow used to integrate highly pa
 | Item | Details |
 |------|---------|
 | **Project lead** | Thi Thuy Hoang |
-| **Supervisors** | Prof. Michael P. Ward<br>Prof. Carsten Thure Kirkeby<br>Dr. Renata L. Muylaert |
+| **Co-authors** | Prof. Michael P. Ward<br>Prof. Carsten Thure Kirkeby<br>Dr. Renata L. Muylaert |
 | **Institution** | Disease Ecology Lab<br>Sydney School of Veterinary Science<br>The University of Sydney |
 | **Repository version** | v1.0 |
-| **Last updated** | 01 July 2026 |
+| **Last update** | 07 July 2026 |
 
 ---
 
@@ -231,7 +231,7 @@ writeLines(
 
 ## Associated publication
 
-This repository accompanies a manuscript currently prepared for submission to *Scientific Data*.
+This repository accompanies a manuscript currently prepared for submission to *Scientific Data* (Hoang et al. _*submitted*_). 
 
 Citation and DOI will be added after publication.
 
@@ -253,7 +253,7 @@ Generative AI tools may have been used to assist with coding, debugging, documen
 ## Contact
 
 **thi thuy hoang**  
-Disease Ecology Lab
+[Disease Ecology Laboratory](https://disease-ecology.sydney.edu.au/)
 Sydney School of Veterinary Science  
 The University of Sydney
 Email: `thi-thuy.hoang@sydney.edu.au`
@@ -263,6 +263,6 @@ GitHub: `thuyhoang95`
 
 ## License
 
-This repository is distributed under the terms of the chosen license. See the `LICENSE` file for details.
+This repository is distributed under the terms of the chosen license. See the `LICENSE` file for details (TBD).
 
 
