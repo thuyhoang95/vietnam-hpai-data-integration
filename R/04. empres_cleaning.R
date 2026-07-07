@@ -90,7 +90,7 @@ empres_final <- empres_dedup %>%
       locality_corrected,
       locality
     )
-  ) %>%
+  )
   
 empres_final <- empres_final %>%
   mutate(

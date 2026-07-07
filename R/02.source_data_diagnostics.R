@@ -21,12 +21,12 @@ empres_data <- readRDS(
 
 empres_reporting <- empres_data %>%
   filter(
-    !is.na(outbreak_start_date),
+    !is.na(observation_date),
     !is.na(report_date)
   ) %>%
   mutate(
     report_interval_days = as.numeric(
-      report_date - outbreak_start_date
+      report_date - observation_date
     ),
     interval_category = case_when(
       report_interval_days <= 30  ~ "≤30 days",
@@ -59,7 +59,7 @@ empres_reporting %>%
 
 empres_reporting %>%
   filter(report_interval_days > 365) %>%
-  count(year = year(outbreak_start_date))
+  count(year = year(observation_date))
 
 empres_reporting %>%
   filter(report_interval_days > 365) %>%
@@ -72,7 +72,7 @@ empres_reporting %>%
 ############################
 # WAHIS reporting intervals
 
-wahis_reporting <- wahis_data_check %>%
+wahis_reporting <- wahis_data %>%
   filter(
     !is.na(outbreak_start_date),
     !is.na(reporting_date)
