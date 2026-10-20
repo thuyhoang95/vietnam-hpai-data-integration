@@ -402,29 +402,3 @@ distance_mismatch_empres <- empres_mismatch_subview %>%
     dist_km = as.numeric(dist_to_reported) / 1000
   ) %>%
   arrange(dist_km)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

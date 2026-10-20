@@ -452,6 +452,125 @@ fig_s1 <- distance_mismatch_wahis %>%
     axis.text = element_text(size = 10, colour = "black"),
     legend.position = "none"
   )
+#figureS2
+
+delay_by_year_em <- empres_final %>%
+  mutate(
+    observation_date = as.Date(observation_date),
+    report_date = as.Date(report_date),
+    observation_year = year(observation_date),
+    delay_days = as.numeric(report_date - observation_date)
+  ) %>%
+  filter(!is.na(observation_year)) %>%
+  group_by(observation_year) %>%
+  summarise(
+    n_records = n(),
+    n_with_delay = sum(!is.na(delay_days) & delay_days >= 0),
+    pct_with_delay = round(100 * n_with_delay / n_records, 1),
+    median_delay = if (n_with_delay > 0)
+      median(delay_days[!is.na(delay_days) & delay_days >= 0])
+    else NA_real_,
+    pct_within_30_days = if (n_with_delay > 0)
+      round(100 * mean(
+        delay_days[!is.na(delay_days) & delay_days >= 0] <= 30
+      ), 1)
+    else NA_real_,
+    .groups = "drop"
+  )
+
+
+delay_by_year_wah <- wahis_final %>%
+  mutate(
+    observation_year = year(outbreak_start_date),
+    delay_days = as.numeric(reporting_date - outbreak_start_date)
+  ) %>%
+  group_by(observation_year) %>%
+  summarise(
+    n_records = n(),
+    n_with_delay = sum(!is.na(delay_days) & delay_days >= 0),
+    pct_with_delay = round(100 * n_with_delay / n_records, 1),
+    median_delay = if (n_with_delay > 0)
+      median(delay_days[!is.na(delay_days) & delay_days >= 0])
+    else NA_real_,
+    pct_within_30_days = if (n_with_delay > 0)
+      round(100 * mean(
+        delay_days[!is.na(delay_days) & delay_days >= 0] <= 30
+      ), 1)
+    else NA_real_,
+    .groups = "drop"
+  )
+
+
+delay_plot_data <- bind_rows(
+  delay_by_year_wah %>%
+    mutate(dataset = "WAHIS"),
+  
+  delay_by_year_em %>%
+    mutate(dataset = "EMPRES-i")
+) %>%
+  mutate(
+    dataset = factor(dataset, levels = c("WAHIS", "EMPRES-i"))
+  )
+
+
+
+delay_plot_data <- delay_plot_data %>%
+  group_by(dataset) %>%
+  complete(
+    observation_year = 2006:2024,
+    fill = list(median_delay = NA_real_)
+  ) %>%
+  ungroup() %>%
+  arrange(dataset, observation_year)
+
+delay_plot_data <- delay_plot_data %>%
+  group_by(dataset) %>%
+  arrange(observation_year, .by_group = TRUE) %>%
+  mutate(
+    segment = cumsum(
+      is.na(median_delay) |
+        lag(is.na(median_delay), default = FALSE)
+    )
+  ) %>%
+  ungroup()
+
+delay_combined <- ggplot(
+  delay_plot_data,
+  aes(
+    x = observation_year,
+    y = median_delay,
+    color = dataset
+  )
+) +
+  geom_line(
+    aes(group = interaction(dataset, segment)),
+    linewidth = 0.9,
+    na.rm = TRUE
+  ) +
+  geom_point(size = 2.5, na.rm = TRUE) +
+  scale_color_manual(
+    values = c(
+      "WAHIS" = "#305C85",
+      "EMPRES-i" = "#A51C42"
+    )
+  ) +
+  scale_x_continuous(
+    breaks = seq(2006, 2024, 2)
+  ) +
+  labs(
+    x = "Observation year",
+    y = "Median interval to reporting (days)",
+    color = NULL
+  ) +
+  theme_classic(base_size = 13) +
+  theme(
+    legend.position = "top",
+    legend.text = element_text(size = 15, face = "bold"),
+    panel.grid.major.y = element_line(
+      colour = "grey90",
+      linewidth = 0.3
+    )
+  )
 
 
 ############################
@@ -462,39 +581,5 @@ ggsave("figures/main/fig2_spatial_mismatch.png", plot = fig2_spatial_mismatch, w
 ggsave( "figures/main/fig5_temporal_validation.png", plot = fig5_temporal_valid, width = 12, height = 10, dpi = 600)
 ggsave("figures/main/fig6_spatial_validation.png", plot = fig6_spatial_valid, width = 10, height = 7, dpi = 600)
 ggsave("figures/supplementary/figS1_distance_distribution.png", plot = fig_s1, width = 12, height = 10, dpi = 600)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+ggsave("figures/supplementary/figS2_annual_reporting_intervals.png",  plot = delay_combined,  width = 9,  height = 4.5,  units = "in",  dpi = 600,  bg = "white")
 

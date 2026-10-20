@@ -195,7 +195,7 @@ harmonised_dataset_3 <- harmonisation_groups_3 %>%
     
     source = paste(unique(source), collapse = ";"),
     
-    n_records = n(),   # VERY IMPORTANT (keep this!)
+    n_records = n(),   
     
     .groups = "drop"
   ) 
@@ -241,11 +241,7 @@ harmonised_dataset_14 <- harmonisation_groups_14 %>%
     
     source = paste(unique(source), collapse = ";"),
     
-    n_records = n(),   # VERY IMPORTANT (keep this!)
+    n_records = n(),   
     
     .groups = "drop"
   ) 
-
-
-
-

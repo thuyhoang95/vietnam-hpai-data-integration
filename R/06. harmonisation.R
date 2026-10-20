@@ -160,7 +160,7 @@ saveRDS(
   final_dataset,
   "data/processed/final_dataset.rds"
 )
-
+write_csv(final_dataset, "data/processed/final_dataset.csv")
 saveRDS(
   harmonised_groups,
   "data/intermediate/harmonised_groups.rds"

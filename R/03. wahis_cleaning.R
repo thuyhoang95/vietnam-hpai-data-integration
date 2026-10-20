@@ -13,11 +13,11 @@ wahis_data <- readRDS(
 ############################
 # 1. Standardise WAHIS text fields
 
-
 wahis_cleaned <- wahis_data %>%
   mutate(
     province = clean_admin(province) %>%
-      str_remove_all("\\s*\\([^\\)]+\\)") %>%
+      str_remove_all("\\s*\\([^)]*\\)") %>%
+      str_squish() %>%
       str_remove(regex("\\s+city\\s*$", ignore_case = TRUE)) %>%
       str_squish(),
     
@@ -25,8 +25,6 @@ wahis_cleaned <- wahis_data %>%
     
     location_name = clean_locality(location_name)
   )
-
-
 ############################
 # 2. Retain one record per unique WAHIS outbreak
 
@@ -67,7 +65,16 @@ write_xlsx(wahis_dedup,"data/manual_corrections/wahis_for_correction.xlsx" )
 wahis_manual_review <- read_excel(
   "data/manual_corrections/wahis_location_correction.xlsx"
 )
-
+wahis_manual_review <- wahis_manual_review %>%
+  mutate(
+    province = clean_admin(province) %>%
+      str_remove_all("\\s*\\([^)]*\\)") %>%
+      str_squish() %>%
+      str_remove(regex("\\s+city\\s*$", ignore_case = TRUE)) %>%
+      str_squish(),
+    
+    location_name = clean_locality(location_name)
+  )
 
 ############################
 # 5. Load Vietnam administrative boundaries
