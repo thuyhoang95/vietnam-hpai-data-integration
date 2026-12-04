@@ -325,7 +325,15 @@ wahis_final <- wahis_final %>%
     longitude = as.numeric(longitude),
     latitude = as.numeric(latitude),
     is_wild = as.logical(is_wild),
-    coord_source = as.character(coord_source)
+    coord_source = as.character(coord_source),
+    verified_by_news = case_when(
+      coord_source == "Manual geocoding centroid" ~ TRUE,
+      coord_source %in% c(
+        "Original coordinates",
+        "Direct commune centroid"
+      ) ~ FALSE,
+      TRUE ~ NA
+    )
   )
 ############################
 # Save output

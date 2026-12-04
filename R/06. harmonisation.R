@@ -28,6 +28,8 @@ combined_unique <- combined_data %>%
     location_name,
     province,
     serotype,
+    is_wild,
+    wild_species,
     .keep_all = TRUE
   )
 
@@ -63,7 +65,6 @@ harmonised_groups <- combined_unique %>%
     group_id = cumsum(new_event)
   )
 
-
 ############################
 # Create final dataset
 
@@ -80,28 +81,17 @@ final_dataset <- harmonised_groups %>%
       outbreak_start_date
     ),
     
-    report_date = min(
-      report_date,
-      na.rm = TRUE
-    ),
+    report_date = if (all(is.na(report_date))) {
+      as.Date(NA)
+    } else {
+      min(report_date, na.rm = TRUE)
+    },
     
-    longitude = first(
-      longitude[
-        order(outbreak_start_date)
-      ]
-    ),
+    longitude = first(longitude),
     
-    latitude = first(
-      latitude[
-        order(outbreak_start_date)
-      ]
-    ),
+    latitude = first(latitude),
     
-    coord_source = first(
-      coord_source[
-        order(outbreak_start_date)
-      ]
-    ),
+    coord_source = first(coord_source),
     
     event_id = paste(
       unique(event_id),
@@ -113,14 +103,24 @@ final_dataset <- harmonised_groups %>%
       collapse = ";"
     ),
     
-    is_wild = any(
-      is_wild,
-      na.rm = TRUE
-    ),
+    is_wild = any(is_wild),
+    
+    wild_species = if (all(is.na(wild_species))) {
+      NA_character_
+    } else {
+      paste(
+        unique(na.omit(wild_species)),
+        collapse = ";"
+      )
+    },
     
     is_imputed = any(
       is_imputed,
       na.rm = TRUE
+    ),
+    
+    verified_by_news = any(
+      verified_by_news
     ),
     
     n_records = n(),
@@ -136,7 +136,9 @@ final_dataset <- harmonised_groups %>%
       source == "WAHIS" ~ "WAHIS",
       
       source == "EMPRES-i;WAHIS" ~
-        "EMPRES-i + WAHIS"
+        "EMPRES-i + WAHIS",
+      
+      TRUE ~ source
     )
     
   ) %>%
@@ -146,6 +148,7 @@ final_dataset <- harmonised_groups %>%
     outbreak_start_date,
     is_imputed,
     is_wild,
+    wild_species,
     serotype,
     location_name,
     province,
@@ -153,6 +156,7 @@ final_dataset <- harmonised_groups %>%
     latitude,
     coord_source,
     source,
+    verified_by_news,
     n_records
   )
 

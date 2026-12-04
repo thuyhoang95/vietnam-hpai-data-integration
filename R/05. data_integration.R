@@ -31,9 +31,11 @@ final_cols <- c(
   "latitude",
   "serotype",
   "is_wild",
+  "wild_species",
   "source",
   "coord_source",
-  "is_imputed"
+  "is_imputed",
+  "verified_by_news"
 )
 
 
@@ -58,10 +60,16 @@ empres_comb <- empres_final %>%
       animal_type == "Wild" ~ TRUE,
       TRUE ~ NA
     ),
+    wild_species = if_else(
+      is_wild == TRUE,
+      as.character(species),
+      NA_character_
+    ),
     
     source = "EMPRES-i",
     
-    coord_source = "Original coordinates"
+    coord_source = "Original coordinates", 
+    verified_by_news = FALSE
     
   ) %>%
   select(
@@ -81,6 +89,11 @@ wahis_comb <- wahis_final %>%
     ),
     
     report_date = reporting_date,
+    wild_species = if_else(
+      is_wild == TRUE,
+      as.character(wild_type),
+      NA_character_
+    ),
     
     source = "WAHIS",
     
