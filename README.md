@@ -85,9 +85,9 @@ vietnam-hpai-data-integration/
 │
 ├── manuscript/
 │
-├── README.md
+├── LICENSE
 │
-└── LICENSE
+└── README.md
 ```
 
 | Folder | Purpose |
@@ -263,6 +263,8 @@ GitHub: `thuyhoang95`
 
 ## License
 
-This repository is distributed under the terms of the chosen license. See the `LICENSE` file for details (TBD).
+The curated and harmonised datasets are made available under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence, except where separate terms and permissions apply to third-party data. The accompanying R code is licensed under the MIT License.
+
+See the LICENSE file for full licensing information and data reuse conditions.
 
 
